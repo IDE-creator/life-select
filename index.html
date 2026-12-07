@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263630">
+<meta name="description" content="珍しい生活雑貨や面白いアイデア商品を厳選して紹介するLIFE SELECT。">
+
+<title>LIFE SELECT｜日常に、ちょっとした驚きを。</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont,
+  "Helvetica Neue", sans-serif;
+  background: #faf9f6;
+  color: #292e2b;
+}
+
+header {
+  background: #263630;
+  color: white;
+  padding: 27px 15px;
+  text-align: center;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  letter-spacing: 5px;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #d6c9a9;
+  margin-top: 8px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px 5px;
+  background: white;
+  border-bottom: 1px solid #e8e5dd;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #39443e;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 55px 20px;
+  text-align: center;
+  background: #e9e8df;
+}
+
+.hero small {
+  letter-spacing: 3px;
+  color: #68766b;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  line-height: 1.6;
+  font-weight: normal;
+}
+
+.hero p {
+  font-size: 12px;
+  line-height: 2;
+  color: #60665f;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 30px 16px;
+}
+
+.section-title {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section-sub {
+  text-align: center;
+  font-size: 11px;
+  color: #85877f;
+  margin-bottom: 25px;
+}
+
+.search {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dedbd2;
+  background: white;
+  border-radius: 4px;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.category {
+  background: #e9e8df;
+  padding: 18px 8px;
+  text-align: center;
+  color: #39443e;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.category:active {
+  border-color: #263630;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.product {
+  background: white;
+  padding-bottom: 15px;
+  border: 1px solid #eeece6;
+}
+
+.product-image {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eeede6;
+  font-size: 55px;
+}
+
+.product-info {
+  padding: 12px;
+}
+
+.tag {
+  font-size: 9px;
+  color: #8c7954;
+  letter-spacing: 1px;
+}
+
+.product h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 9px 0;
+}
+
+.product p {
+  font-size: 11px;
+  color: #777;
+  line-height: 1.7;
+}
+
+.product a {
+  display: block;
+  text-align: center;
+  background: #263630;
+  color: white;
+  padding: 11px 5px;
+  text-decoration: none;
+  font-size: 11px;
+  margin-top: 13px;
+}
+
+.notice {
+  background: #efeee8;
+  padding: 20px;
+  font-size: 11px;
+  line-height: 2;
+  margin-top: 35px;
+}
+
+footer {
+  background: #263630;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  font-size: 11px;
+}
+
+footer a {
+  color: #e2d6b9;
+  margin: 0 8px;
+}
+
+@media(min-width:700px) {
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .categories {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero {
+    padding: 85px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LIFE SELECT</div>
+  <div class="subtitle">UNIQUE GOODS & DAILY IDEAS</div>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#category">CATEGORY</a>
+  <a href="#products">PRODUCTS</a>
+  <a href="#about">ABOUT</a>
+</nav>
+
+<section class="hero" id="home">
+  <small>DISCOVER SOMETHING NEW</small>
+  <h1>日常に、ちょっとした驚きを。</h1>
+  <p>
+    思わず誰かに教えたくなる。<br>
+    珍しい雑貨と便利なアイデア商品を紹介します。
+  </p>
+</section>
+
+<main class="container">
+
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="商品名・キーワードで検索"
+  >
+
+  <h2 class="section-title" id="category">
+    CATEGORY
+  </h2>
+  <p class="section-sub">お気に入りのジャンルを探す</p>
+
+  <div class="categories">
+    <div class="category" data-category="キッチン">KITCHEN</div>
+    <div class="category" data-category="インテリア">INTERIOR</div>
+    <div class="category" data-category="便利グッズ">LIFESTYLE</div>
+    <div class="category" data-category="アイデア雑貨">UNIQUE</div>
+  </div>
+
+  <h2 class="section-title" id="products">
+    PICK UP ITEMS
+  </h2>
+  <p class="section-sub">暮らしを楽しくするセレクトアイテム</p>
+
+  <div class="products" id="productList">
+
+    <article class="product" data-category="キッチン">
+      <div class="product-image">🍳</div>
+      <div class="product-info">
+        <span class="tag">KITCHEN</span>
+        <h3>アイデアキッチン雑貨</h3>
+        <p>料理の時間を楽しくする、ユニークな便利アイテム。</p>
+        <a href="#" class="product-link">商品をチェック →</a>
+      </div>
+    </article>
+
+    <article class="product" data-category="インテリア">
+      <div class="product-image">💡</div>
+      <div class="product-info">
+        <span class="tag">INTERIOR</span>
+        <h3>個性派インテリア雑貨</h3>
+        <p>部屋の雰囲気を変える、デザイン性のある雑貨。</p>
+        <a href="#" class="product-link">商品をチェック →</a>
+      </div>
+    </article>
+
+    <article class="product" data-category="便利グッズ">
+      <div class="product-image">🧹</div>
+      <div class="product-info">
+        <span class="tag">LIFESTYLE</span>
+        <h3>暮らしの便利グッズ</h3>
+        <p>日常のちょっとした不便を解消するアイテム。</p>
+        <a href="#" class="product-link">商品をチェック →</a>
+      </div>
+    </article>
+
+    <article class="product" data-category="アイデア雑貨">
+      <div class="product-image">🎁</div>
+      <div class="product-info">
+        <span class="tag">UNIQUE</span>
+        <h3>思わず驚くアイデア商品</h3>
+        <p>プレゼントにもぴったりな面白い雑貨。</p>
+        <a href="#" class="product-link">商品をチェック →</a>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="notice" id="about">
+    <strong>ABOUT LIFE SELECT</strong><br>
+    LIFE SELECTは、珍しい生活雑貨や面白いアイデア商品を
+    セレクトして紹介する情報サイトです。<br><br>
+    当サイトにはアフィリエイト広告が含まれる場合があります。
+  </div>
+
+</main>
+
+<footer>
+  <div class="logo">LIFE SELECT</div>
+  <p>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="contact.html">お問い合わせ</a>
+  </p>
+  <p>© LIFE SELECT</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const products = document.querySelectorAll(".product");
+const categories = document.querySelectorAll(".category");
+
+let selectedCategory = "";
+
+function filterProducts() {
+  const keyword = search.value.toLowerCase();
+
+  products.forEach(product => {
+    const text = product.innerText.toLowerCase();
+    const category = product.dataset.category;
+
+    product.style.display =
+      (text.includes(keyword) &&
+      (!selectedCategory || category === selectedCategory))
+      ? ""
+      : "none";
+  });
+}
+
+search.addEventListener("input", filterProducts);
+
+categories.forEach(category => {
+  category.addEventListener("click", () => {
+    const value = category.dataset.category;
+
+    selectedCategory =
+      selectedCategory === value ? "" : value;
+
+    filterProducts();
+  });
+});
+</script>
+
+</body>
+</html>
