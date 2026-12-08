@@ -98,6 +98,7 @@ h1 {
   padding: 10px 13px;
   font-size: 12px;
   border-radius: 3px;
+  cursor: pointer;
 }
 
 .category.active {
@@ -113,7 +114,7 @@ h1 {
 
 .products {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 13px;
 }
 
@@ -130,7 +131,21 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   font-size: 55px;
+}
+
+.product-image a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .product-info {
@@ -172,12 +187,8 @@ h1 {
   margin-top: 12px;
 }
 
-.affiliate-ad {
-  max-width: 100%;
-  overflow-x: auto;
-}
-
 .empty {
+  display: none;
   grid-column: 1 / -1;
   text-align: center;
   color: #777;
@@ -242,11 +253,21 @@ footer a {
 
   <div class="count" id="count">商品 4件</div>
 
-  <div class="products" id="productList">
+  <div class="products" id="products">
 
+    <!-- キッチン商品 -->
     <article class="product" data-category="キッチン">
-      
-      https://hbb.afl.rakuten.co.jp/hgb/...
+
+      <div class="product-image">
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a8bc24a.9e947e0b.5a8bc24b.bab427f7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fthrive-store%2Fy-as0064%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW1lIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D"
+           target="_blank"
+           rel="nofollow sponsored noopener">
+          <img
+            src="https://hbb.afl.rakuten.co.jp/hgb/5a8bc24a.9e947e0b.5a8bc24b.bab427f7/?me_id=1366648&item_id=10010070&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fthrive-store%2Fcabinet%2F11247840%2Fsaku_900.jpg%3F_ex%3D240x240&s=240x240&t=pict"
+            alt="白髪ねぎカッター Saku">
+        </a>
+      </div>
+
       <div class="product-info">
         <span class="tag">KITCHEN</span>
         <h2>白髪ねぎカッター Saku</h2>
@@ -261,6 +282,7 @@ footer a {
       </div>
     </article>
 
+    <!-- インテリア商品 -->
     <article class="product" data-category="インテリア">
       <div class="product-image">💡</div>
       <div class="product-info">
@@ -268,11 +290,12 @@ footer a {
         <h2>個性派インテリア雑貨</h2>
         <p>部屋の雰囲気を変えるデザイン性のある雑貨。</p>
         <a class="product-link" href="#products">
-          商品をチェック →
+          商品準備中
         </a>
       </div>
     </article>
 
+    <!-- 便利グッズ -->
     <article class="product" data-category="便利グッズ">
       <div class="product-image">🧹</div>
       <div class="product-info">
@@ -280,11 +303,12 @@ footer a {
         <h2>暮らしの便利グッズ</h2>
         <p>日常のちょっとした不便を解消するアイテム。</p>
         <a class="product-link" href="#products">
-          商品をチェック →
+          商品準備中
         </a>
       </div>
     </article>
 
+    <!-- アイデア雑貨 -->
     <article class="product" data-category="アイデア雑貨">
       <div class="product-image">🎁</div>
       <div class="product-info">
@@ -292,10 +316,14 @@ footer a {
         <h2>思わず驚くアイデア商品</h2>
         <p>プレゼントにもぴったりな面白い雑貨。</p>
         <a class="product-link" href="#products">
-          商品をチェック →
+          商品準備中
         </a>
       </div>
     </article>
+
+    <div class="empty" id="empty">
+      該当する商品がありません。
+    </div>
 
   </div>
 </main>
@@ -315,8 +343,26 @@ const search = document.getElementById("search");
 const products = document.querySelectorAll(".product");
 const categories = document.querySelectorAll(".category");
 const count = document.getElementById("count");
+const empty = document.getElementById("empty");
 
-let selectedCategory = "all";
+const params = new URLSearchParams(location.search);
+const categoryParam = params.get("category");
+
+const categoryMap = {
+  kitchen: "キッチン",
+  interior: "インテリア",
+  lifestyle: "便利グッズ",
+  unique: "アイデア雑貨"
+};
+
+let selectedCategory = categoryMap[categoryParam] || "all";
+
+categories.forEach(button => {
+  button.classList.toggle(
+    "active",
+    button.dataset.category === selectedCategory
+  );
+});
 
 function filterProducts() {
   const keyword = search.value.toLowerCase();
@@ -337,6 +383,7 @@ function filterProducts() {
   });
 
   count.textContent = "商品 " + visible + "件";
+  empty.style.display = visible === 0 ? "block" : "none";
 }
 
 search.addEventListener("input", filterProducts);
@@ -353,6 +400,8 @@ categories.forEach(button => {
     filterProducts();
   });
 });
+
+filterProducts();
 </script>
 
 </body>
