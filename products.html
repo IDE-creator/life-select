@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263630">
+<meta name="description" content="LIFE SELECTの商品一覧。暮らしを楽しくする生活雑貨や便利グッズを紹介します。">
+<title>商品一覧｜LIFE SELECT</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  background: #faf9f6;
+  color: #292e2b;
+}
+header {
+  background: #263630;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+.logo { font-family: Georgia, serif; font-size: 27px; letter-spacing: 4px; }
+.subtitle { font-size: 10px; letter-spacing: 3px; color: #d6c9a9; margin-top: 7px; }
+nav {
+  display: flex; justify-content: center; gap: 20px; padding: 15px;
+  background: white; border-bottom: 1px solid #e8e5dd; font-size: 12px;
+}
+nav a { color: #39443e; text-decoration: none; }
+.container { max-width: 950px; margin: auto; padding: 30px 16px; }
+h1 {
+  font-family: Georgia, serif; font-size: 27px; font-weight: normal;
+  text-align: center; margin-bottom: 8px;
+}
+.sub { text-align: center; color: #85877f; font-size: 12px; margin-bottom: 25px; }
+.search {
+  width: 100%; padding: 13px; border: 1px solid #dedbd2; background: white;
+  border-radius: 4px; margin-bottom: 18px; font-size: 14px;
+}
+.categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+.category {
+  border: 1px solid #dedbd2; background: white; color: #39443e;
+  padding: 10px 13px; font-size: 12px; border-radius: 3px; cursor: pointer;
+}
+.category.active { background: #263630; color: white; }
+.count { font-size: 12px; color: #777; margin-bottom: 13px; }
+.products { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.product {
+  background: white; border: 1px solid #eeece6; padding: 0 0 18px;
+  min-width: 0; width: 100%;
+}
+.product-info { padding: 16px; }
+.tag { font-size: 10px; color: #8c7954; letter-spacing: 1px; }
+.product h2 { font-size: 17px; font-weight: 500; margin: 12px 0; }
+.product p { font-size: 13px; color: #777; line-height: 1.8; }
+.ad-label { font-size: 11px; color: #777; margin-top: 15px; }
+
+/* 既存の楽天アフィリエイトHTML */
+.rakuten-original {
+  width: 100%; display: block; overflow: hidden; padding: 5px 16px;
+}
+.rakuten-original table { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+.rakuten-original td { width: 100% !important; }
+.rakuten-original td > div { width: 100% !important; max-width: 100% !important; }
+.rakuten-original td > div > a:first-child { display: block; width: 100%; }
+.rakuten-original td > div > a:first-child img {
+  display: block; width: 100% !important; max-width: 100% !important;
+  height: auto !important; margin: 0 !important;
+}
+.rakuten-original td > div > p {
+  font-size: 13px !important; line-height: 1.7 !important;
+  text-align: left !important; padding: 8px !important;
+}
+.rakuten-original td > div > p a { color: #39443e; }
+.rakuten-original td > div > div { margin: 10px !important; }
+.rakuten-original img { max-width: 100%; height: auto; }
+
+/* 今回追加する商品カード */
+.rakuten-card { padding: 12px 16px 0; }
+.rakuten-card > a { display: block; text-decoration: none; }
+.rakuten-card .item-image {
+  display: block; width: 100%; height: auto; margin: 0 auto;
+}
+.rakuten-card .item-title {
+  display: block; color: #39443e; font-size: 13px; line-height: 1.7;
+  padding: 10px 2px 4px; text-decoration: underline;
+}
+.rakuten-card .rakuten-logo {
+  display: block; max-height: 27px; width: auto; margin: 8px 0 0;
+}
+.empty {
+  display: none; grid-column: 1 / -1; text-align: center;
+  color: #777; padding: 40px 10px; font-size: 13px;
+}
+footer {
+  background: #263630; color: white; text-align: center;
+  padding: 30px 15px; font-size: 11px; margin-top: 40px;
+}
+footer a { color: #e2d6b9; margin: 0 8px; }
+@media(min-width:700px) {
+  .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">LIFE SELECT</div>
+  <div class="subtitle">UNIQUE GOODS &amp; DAILY IDEAS</div>
+</header>
+
+<nav>
+  <a href="index.html">HOME</a>
+  <a href="#category">CATEGORY</a>
+  <a href="#products">PRODUCTS</a>
+</nav>
+
+<main class="container">
+  <h1>PRODUCTS</h1>
+  <p class="sub">暮らしを楽しくするセレクトアイテム</p>
+
+  <input class="search" id="search" type="search" placeholder="商品名・キーワードで検索">
+
+  <div class="categories" id="category">
+    <button class="category active" data-category="all">すべて</button>
+    <button class="category" data-category="キッチン">キッチン</button>
+    <button class="category" data-category="インテリア">インテリア</button>
+    <button class="category" data-category="便利グッズ">便利グッズ</button>
+    <button class="category" data-category="アイデア雑貨">アイデア雑貨</button>
+  </div>
+
+  <div class="count" id="count">商品 12件</div>
+
+  <div class="products" id="products">
+
+    <!-- 既存商品1：ヨシカワ EAトCO -->
+    <article class="product" data-category="キッチン">
+      <div class="product-info">
+        <span class="tag">KITCHEN</span>
+        <h2>ヨシカワ EAトCO イイトコ Saku（サク）</h2>
+        <p>白髪ねぎカッター・リークカッター。日本製のキッチン便利グッズ。</p>
+        <p class="ad-label">広告</p>
+      </div>
+      <div class="rakuten-original">
+        <table border="0" cellpadding="0" cellspacing="0"><tr><td>
+          <div style="border:1px solid #95A5A6;border-radius:.75rem;background-color:#FFFFFF;width:250px;margin:0px;padding:5px 0;text-align:center;overflow:hidden;">
+            <a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+              <img src="https://hbb.afl.rakuten.co.jp/hgb/5a903833.609d6217.5a903834.d3522ef3/?me_id=1412635&amp;item_id=10000572&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fakashiastyle%2Fcabinet%2Fbiiino%2Fitem%2Fmain-image%2F20250526174642_1.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" border="0" style="margin:2px" alt="ヨシカワ EAトCO Saku">
+            </a>
+            <p><a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">ヨシカワ EAトCO イイトコ Saku（サク） 白髪ねぎカッター リークカッター 日本製 包丁 料理 キッチン ステンレス AS0064</a></p>
+            <div style="margin:10px;">
+              <a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+                <img src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" style="float:left;max-height:27px;width:auto;margin-top:0" alt="楽天アフィリエイト">
+              </a>
+            </div>
+          </div>
+        </td></tr></table>
+      </div>
+    </article>
+
+    <!-- 既存商品2：KEYUCA バナナスタンド -->
+    <article class="product" data-category="キッチン">
+      <div class="product-info">
+        <span class="tag">KITCHEN</span>
+        <h2>KEYUCA Salmo バナナスタンド</h2>
+        <p>シンプルでおしゃれなステンレス製バナナスタンド。キッチンをすっきり見せる便利なアイデア雑貨です。</p>
+        <p class="ad-label">広告</p>
+      </div>
+      <div class="rakuten-original">
+        <table border="0" cellpadding="0" cellspacing="0"><tr><td>
+          <div style="border:1px solid #95A5A6;border-radius:.75rem;background-color:#FFFFFF;width:250px;margin:0px;padding:5px 0;text-align:center;overflow:hidden;">
+            <a href="https://hb.afl.rakuten.co.jp/ichiba/5a96076f.a069c5e9.5a960770.7d14eda8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkeyuca%2F3500450%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+              <img src="https://hbb.afl.rakuten.co.jp/hgb/5a96076f.a069c5e9.5a960770.7d14eda8/?me_id=1279101&amp;item_id=10020019&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fkeyuca%2Fcabinet%2F39%2F3500450.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" alt="KEYUCA Salmo バナナスタンド" style="width:100%;height:auto;display:block;margin:0;">
+            </a>
+            <p><a href="https://hb.afl.rakuten.co.jp/ichiba/5a96076f.a069c5e9.5a960770.7d14eda8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkeyuca%2F3500450%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">【KEYUCA公式店】ケユカ Salmo バナナスタンド</a></p>
+            <div style="margin:10px;text-align:left;">
+              <a href="https://hb.afl.rakuten.co.jp/ichiba/5a96076f.a069c5e9.5a960770.7d14eda8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkeyuca%2F3500450%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+                <img src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" style="max-height:27px;width:auto;" alt="楽天アフィリエイト">
+              </a>
+            </div>
+          </div>
+        </td></tr></table>
+      </div>
+    </article>
+
+    <!-- 追加商品1 -->
+    <article class="product" data-category="キッチン">
+      <span class="tag" style="display:block;padding:16px 16px 0;">KITCHEN</span>
+      <div class="rakuten-card">
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a96477a.b5aa5188.5a96477b.4a1635e2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fplatina-shop%2F4956810805006%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+          <img class="item-image" src="https://hbb.afl.rakuten.co.jp/hgb/5a96477a.b5aa5188.5a96477b.4a1635e2/?me_id=1247531&amp;item_id=10055300&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fplatina-shop%2Fcabinet%2F12517504%2F4956810805006.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" alt="マヨケチャホルダー KK-500 2個入" loading="lazy">
+        </a>
+        <a class="item-title" href="https://hb.afl.rakuten.co.jp/ichiba/5a96477a.b5aa5188.5a96477b.4a1635e2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fplatina-shop%2F4956810805006%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">マヨケチャホルダー KK-500 2個入</a>
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a96477a.b5aa5188.5a96477b.4a1635e2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fplatina-shop%2F4956810805006%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener"><img class="rakuten-logo" src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" alt="楽天アフィリエイト"></a>
+      </div>
+    </article>
+
+    <!-- 追加商品2 -->
+    <article class="product" data-category="キッチン">
+      <span class="tag" style="display:block;padding:16px 16px 0;">KITCHEN</span>
+      <div class="rakuten-card">
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a96505d.177fd492.5a96505e.f225e20a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcomsys-r%2Flxy-60424-56c7y%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+          <img class="item-image" src="https://hbb.afl.rakuten.co.jp/hgb/5a96505d.177fd492.5a96505e.f225e20a/?me_id=1428948&amp;item_id=10035007&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fcomsys-r%2Fcabinet%2F0424-300405-1%2Fi1254pbr_0.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" alt="アヒル型 壁掛け野菜ストッカー" loading="lazy">
+        </a>
+        <a class="item-title" href="https://hb.afl.rakuten.co.jp/ichiba/5a96505d.177fd492.5a96505e.f225e20a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcomsys-r%2Flxy-60424-56c7y%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">アヒル型 壁掛け野菜ストッカー（吸盤・2個セット）</a>
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a96505d.177fd492.5a96505e.f225e20a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcomsys-r%2Flxy-60424-56c7y%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener"><img class="rakuten-logo" src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" alt="楽天アフィリエイト"></a>
+      </div>
+    </article>
+
+    <!-- 追加商品3 -->
+    <article class="product" data-category="キッチン">
+      <span class="tag" style="display:block;padding:16px 16px 0;">KITCHEN</span>
+      <div class="rakuten-card">
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a9656d2.7f34a70d.5a9656d4.a34c2547/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdochoshop%2Fdc-wlf13123%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+          <img class="item-image" src="https://hbb.afl.rakuten.co.jp/hgb/5a9656d2.7f34a70d.5a9656d4.a34c2547/?me_id=1441468&amp;item_id=10046547&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fdochoshop%2Fcabinet%2Fvhdfgj14%2F1%2Fwlf13123_1.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" alt="いたずら小人ソーセージラック" loading="lazy">
+        </a>
+        <a class="item-title" href="https://hb.afl.rakuten.co.jp/ichiba/5a9656d2.7f34a70d.5a9656d4.a34c2547/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdochoshop%2Fdc-wlf13123%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">いたずら小人ソーセージラック（折りたたみ式・4枚セット）</a>
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a9656d2.7f34a70d.5a9656d4.a34c2547/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdochoshop%2Fdc-wlf13123%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener"><img class="rakuten-logo" src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" alt="楽天アフィリエイト"></a>
+      </div>
+    </article>
+
+    <!-- 追加商品4 -->
+    <article class="product" data-category="キッチン">
+      <span class="tag" style="display:block;padding:16px 16px 0;">KITCHEN</span>
+      <div class="rakuten-card">
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a965b89.646a0f6a.5a965b8a.a6597682/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flivest1999%2Fdbcj678_cp%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+          <img class="item-image" src="https://hbb.afl.rakuten.co.jp/hgb/5a965b89.646a0f6a.5a965b8a.a6597682/?me_id=1398054&amp;item_id=10055664&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Flivest1999%2Fcabinet%2F15%2Fimgrc0122832626.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" alt="多機能ウォール収納ラック" loading="lazy">
+        </a>
+        <a class="item-title" href="https://hb.afl.rakuten.co.jp/ichiba/5a965b89.646a0f6a.5a965b8a.a6597682/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flivest1999%2Fdbcj678_cp%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">多機能ウォール収納ラック（磁石タイプ）</a>
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a965b89.646a0f6a.5a965b8a.a6597682/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flivest1999%2Fdbcj678_cp%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener"><img class="rakuten-logo" src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" alt="楽天アフィリエイト"></a>
+      </div>
+    </article>
+
+    <!-- 追加商品5 -->
+    <article class="product" data-category="キッチン">
+      <span class="tag" style="display:block;padding:16px 16px 0;">KITCHEN</span>
+      <div class="rakuten-card">
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a965f9c.8d3127ef.5a965f9d.e66529d2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmotto-motto%2Fgds-51941%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+          <img class="item-image" src="https://hbb.afl.rakuten.co.jp/hgb/5a965f9c.8d3127ef.5a965f9d.e66529d2/?me_id=1384255&amp;item_id=10139422&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fmotto-motto%2Fcabinet%2Fitempic3082%2Fgds-51941.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" alt="調理小道具立て キッチンツールスタンド" loading="lazy">
+        </a>
+        <a class="item-title" href="https://hb.afl.rakuten.co.jp/ichiba/5a965f9c.8d3127ef.5a965f9d.e66529d2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmotto-motto%2Fgds-51941%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">調理小道具立て（キッチンツールスタンド）</a>
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a965f9c.8d3127ef.5a965f9d.e66529d2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmotto-motto%2Fgds-51941%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener"><img class="rakuten-logo" src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" alt="楽天アフィリエイト"></a>
+      </div>
+    </article>
+
+    <!-- 追加商品6 -->
+    <article class="product" data-category="キッチン">
+      <span class="tag" style="display:block;padding:16px 16px 0;">KITCHEN</span>
+      <div class="rakuten-card">
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a96638a.dbccb3e4.5a96638b.db3a4e7f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgrowthshop%2Fb0h1jbfdvc%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+          <img class="item-image" src="https://hbb.afl.rakuten.co.jp/hgb/5a96638a.dbccb3e4.5a96638b.db3a4e7f/?me_id=1427841&amp;item_id=10186325&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fgrowthshop%2Fcabinet%2F13733261%2F13733299%2Fimgrc0121943812.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" alt="壁掛けキッチンツールホルダー" loading="lazy">
+        </a>
+        <a class="item-title" href="https://hb.afl.rakuten.co.jp/ichiba/5a96638a.dbccb3e4.5a96638b.db3a4e7f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgrowthshop%2Fb0h1jbfdvc%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">壁掛けキッチンツールホルダー</a>
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a96638a.dbccb3e4.5a96638b.db3a4e7f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgrowthshop%2Fb0h1jbfdvc%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener"><img class="rakuten-logo" src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" alt="楽天アフィリエイト"></a>
+      </div>
+    </article>
+
+    <!-- 追加商品7 -->
+    <article class="product" data-category="キッチン">
+      <span class="tag" style="display:block;padding:16px 16px 0;">KITCHEN</span>
+      <div class="rakuten-card">
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a9665d8.5c0df388.5a9665d9.99d69adc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhyakuemon%2Fino-0073%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+          <img class="item-image" src="https://hbb.afl.rakuten.co.jp/hgb/5a9665d8.5c0df388.5a9665d9.99d69adc/?me_id=1194005&amp;item_id=10005939&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fhyakuemon%2Fcabinet%2F05129997%2Fimgrc0071199740.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" alt="キッチントレー ワイド クリア" loading="lazy">
+        </a>
+        <a class="item-title" href="https://hb.afl.rakuten.co.jp/ichiba/5a9665d8.5c0df388.5a9665d9.99d69adc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhyakuemon%2Fino-0073%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">キッチントレー ワイド（クリア）</a>
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a9665d8.5c0df388.5a9665d9.99d69adc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhyakuemon%2Fino-0073%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener"><img class="rakuten-logo" src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" alt="楽天アフィリエイト"></a>
+      </div>
+    </article>
+
+    <!-- 追加商品8 -->
+    <article class="product" data-category="キッチン">
+      <span class="tag" style="display:block;padding:16px 16px 0;">KITCHEN</span>
+      <div class="rakuten-card">
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a9668cd.7a11c909.5a9668ce.d7c8c24d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhcvalor-eshop%2Fvh-4904676014513%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+          <img class="item-image" src="https://hbb.afl.rakuten.co.jp/hgb/5a9668cd.7a11c909.5a9668ce.d7c8c24d/?me_id=1361674&amp;item_id=17147653&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fhcvalor-eshop%2Fcabinet%2F49046%2F760%2F14%2Fvh-4904676014513.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" alt="竹原製缶 キッチンツールスタンド ちょい置きホルダー 2個入" loading="lazy">
+        </a>
+        <a class="item-title" href="https://hb.afl.rakuten.co.jp/ichiba/5a9668cd.7a11c909.5a9668ce.d7c8c24d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhcvalor-eshop%2Fvh-4904676014513%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">竹原製缶 キッチンツールスタンド ちょい置きホルダー 2個入</a>
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a9668cd.7a11c909.5a9668ce.d7c8c24d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhcvalor-eshop%2Fvh-4904676014513%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener"><img class="rakuten-logo" src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" alt="楽天アフィリエイト"></a>
+      </div>
+    </article>
+
+    <!-- 追加商品9 -->
+    <article class="product" data-category="キッチン">
+      <span class="tag" style="display:block;padding:16px 16px 0;">KITCHEN</span>
+      <div class="rakuten-card">
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a967091.25f79b56.5a967092.36df7119/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhanamishoten%2Fum26102831266%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+          <img class="item-image" src="https://hbb.afl.rakuten.co.jp/hgb/5a967091.25f79b56.5a967092.36df7119/?me_id=1440032&amp;item_id=10026653&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fhanamishoten%2Fcabinet%2Fum261028%2Fum26102831266_1.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" alt="360度回転式スパイスラック" loading="lazy">
+        </a>
+        <a class="item-title" href="https://hb.afl.rakuten.co.jp/ichiba/5a967091.25f79b56.5a967092.36df7119/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhanamishoten%2Fum26102831266%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">360度回転式スパイスラック（調味料収納ラック）</a>
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a967091.25f79b56.5a967092.36df7119/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhanamishoten%2Fum26102831266%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener"><img class="rakuten-logo" src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" alt="楽天アフィリエイト"></a>
+      </div>
+    </article>
+
+    <!-- 追加商品10 -->
+    <article class="product" data-category="キッチン">
+      <span class="tag" style="display:block;padding:16px 16px 0;">KITCHEN</span>
+      <div class="rakuten-card">
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a9678a5.d48503e6.5a9678a6.4d8a7019/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffairyshop-one%2Fhopgfmk74xyk7ctcr4jhgbt7eq-alb%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">
+          <img class="item-image" src="https://hbb.afl.rakuten.co.jp/hgb/5a9678a5.d48503e6.5a9678a6.4d8a7019/?me_id=1425105&amp;item_id=10146422&amp;pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Ffairyshop-one%2Fcabinet%2F13075373%2Falb18316623_1.jpg%3F_ex%3D240x240&amp;s=240x240&amp;t=picttext" alt="壁掛け多機能調味料ラック" loading="lazy">
+        </a>
+        <a class="item-title" href="https://hb.afl.rakuten.co.jp/ichiba/5a9678a5.d48503e6.5a9678a6.4d8a7019/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffairyshop-one%2Fhopgfmk74xyk7ctcr4jhgbt7eq-alb%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener">壁掛け多機能調味料ラック（穴あけ不要・省スペース）</a>
+        <a href="https://hb.afl.rakuten.co.jp/ichiba/5a9678a5.d48503e6.5a9678a6.4d8a7019/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffairyshop-one%2Fhopgfmk74xyk7ctcr4jhgbt7eq-alb%2F&amp;link_type=picttext&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener"><img class="rakuten-logo" src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" alt="楽天アフィリエイト"></a>
+      </div>
+    </article>
+
+    <div class="empty" id="empty">該当する商品がありません。</div>
+  </div>
+</main>
+
+<footer>
+  <div class="logo">LIFE SELECT</div>
+  <p>
+    <a href="index.html">トップページ</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="contact.html">お問い合わせ</a>
+  </p>
+  <p>© LIFE SELECT</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const products = document.querySelectorAll(".product");
+const categories = document.querySelectorAll(".category");
+const count = document.getElementById("count");
+const empty = document.getElementById("empty");
+
+const params = new URLSearchParams(location.search);
+const categoryParam = params.get("category");
+
+const categoryMap = {
+  kitchen: "キッチン",
+  interior: "インテリア",
+  lifestyle: "便利グッズ",
+  unique: "アイデア雑貨"
+};
+
+let selectedCategory = categoryMap[categoryParam] || "all";
+
+categories.forEach(button => {
+  button.classList.toggle("active", button.dataset.category === selectedCategory);
+});
+
+function filterProducts() {
+  const keyword = search.value.toLowerCase();
+  let visible = 0;
+
+  products.forEach(product => {
+    const text = product.innerText.toLowerCase();
+    const category = product.dataset.category;
+    const match = text.includes(keyword) &&
+      (selectedCategory === "all" || category === selectedCategory);
+
+    product.style.display = match ? "" : "none";
+    if (match) visible++;
+  });
+
+  count.textContent = "商品 " + visible + "件";
+  empty.style.display = visible === 0 ? "block" : "none";
+}
+
+search.addEventListener("input", filterProducts);
+
+categories.forEach(button => {
+  button.addEventListener("click", () => {
+    selectedCategory = button.dataset.category;
+    categories.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    filterProducts();
+  });
+});
+
+filterProducts();
+</script>
+</body>
+</html>
