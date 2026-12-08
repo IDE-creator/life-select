@@ -114,92 +114,70 @@ h1 {
   margin-bottom: 13px;
 }
 
-
+/* 商品一覧 */
 .products {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
 }
 
-
 .product {
   background: white;
   border: 1px solid #eeece6;
-  padding-bottom: 14px;
+  padding: 0 0 18px;
   min-width: 0;
-}
-
-.product-image {
-  aspect-ratio: 1 / 1;
-  background: #eeede6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  font-size: 55px;
+  width: 100%;
 }
 
 .product-info {
-  padding: 12px;
+  padding: 16px;
 }
 
 .tag {
-  font-size: 9px;
+  font-size: 10px;
   color: #8c7954;
   letter-spacing: 1px;
 }
 
 .product h2 {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
-  margin: 9px 0;
+  margin: 12px 0;
 }
 
 .product p {
-  font-size: 11px;
+  font-size: 13px;
   color: #777;
-  line-height: 1.7;
-}
-
-.product-link {
-  display: block;
-  text-align: center;
-  background: #263630;
-  color: white;
-  padding: 11px 5px;
-  text-decoration: none;
-  font-size: 11px;
-  margin-top: 13px;
+  line-height: 1.8;
 }
 
 .ad-label {
-  font-size: 10px;
+  font-size: 11px;
   color: #777;
-  margin-top: 12px;
+  margin-top: 15px;
 }
 
-
-/* 楽天アフィリエイト表示 */
+/* 楽天広告を横幅いっぱいに表示 */
 .rakuten-original {
   width: 100%;
   display: block;
   overflow: hidden;
-  padding: 5px 0;
+  padding: 5px 16px;
 }
 
 .rakuten-original table {
   width: 100% !important;
-  max-width: 100%;
-  margin: 0 auto;
+  max-width: 100% !important;
+  margin: 0 !important;
 }
 
 .rakuten-original td {
-  width: 100%;
+  width: 100% !important;
 }
 
 .rakuten-original td > div {
   width: 100% !important;
-  max-width: 100%;
+  max-width: 100% !important;
 }
 
 .rakuten-original td > div > a:first-child {
@@ -210,16 +188,30 @@ h1 {
 .rakuten-original td > div > a:first-child img {
   display: block;
   width: 100% !important;
-  max-width: 100%;
+  max-width: 100% !important;
   height: auto !important;
   margin: 0 !important;
+}
+
+.rakuten-original td > div > p {
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+  text-align: left !important;
+  padding: 8px !important;
+}
+
+.rakuten-original td > div > p a {
+  color: #39443e;
+}
+
+.rakuten-original td > div > div {
+  margin: 10px !important;
 }
 
 .rakuten-original img {
   max-width: 100%;
   height: auto;
 }
-
 
 .empty {
   display: none;
@@ -246,7 +238,7 @@ footer a {
 
 @media(min-width:700px) {
   .products {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 </style>
@@ -289,7 +281,7 @@ footer a {
 
   <div class="products" id="products">
 
-    <!-- キッチン商品：ヨシカワ EAトCO Saku -->
+    <!-- キッチン商品 -->
     <article class="product" data-category="キッチン">
 
       <div class="product-info">
@@ -303,51 +295,86 @@ footer a {
         </p>
 
         <p class="ad-label">広告</p>
+      </div>
 
-        <div class="<table border="0" cellpadding="0" cellspacing="0"><tr><td><div style="border:1px solid #95A5A6;border-radius:.75rem;background-color:#FFFFFF;width:250px;margin:0px;padding:5px 0;text-align:center;overflow:hidden;"><a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a903833.609d6217.5a903834.d3522ef3/?me_id=1412635&item_id=10000572&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fakashiastyle%2Fcabinet%2Fbiiino%2Fitem%2Fmain-image%2F20250526174642_1.jpg%3F_ex%3D240x240&s=240x240&t=picttext" border="0" style="margin:2px" alt="" title=""></a><p style="font-size:12px;line-height:1.4em;text-align:left;margin:0px;padding:2px 6px;word-wrap:break-word"><a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">ヨシカワ EAトCO イイトコ Saku（サク） 白髪ねぎカッター リークカッター 日本製 包丁 料理 キッチン ステンレス AS0064</a></p><div style="margin:10px;"><a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" style="float:left;max-height:27px;width:auto;margin-top:0" ></a><a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F%3Fscid%3Daf_pc_bbtn&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"></a></div></div><br><p style="color:#000000;font-size:12px;line-height:1.4em;margin:5px;word-wrap:break-word"></p></td></tr></table>">
+      <!-- 楽天アフィリエイトコード：URLを変更せず使用 -->
+      <div class="rakuten-original">
 
-<table border="0" cellpadding="0" cellspacing="0"><tr><td><div style="border:1px solid #95A5A6;border-radius:.75rem;background-color:#FFFFFF;width:250px;margin:0px;padding:5px 0;text-align:center;overflow:hidden;"><a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a903833.609d6217.5a903834.d3522ef3/?me_id=1412635&item_id=10000572&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fakashiastyle%2Fcabinet%2Fbiiino%2Fitem%2Fmain-image%2F20250526174642_1.jpg%3F_ex%3D240x240&s=240x240&t=picttext" border="0" style="margin:2px" alt="" title=""></a><p style="font-size:12px;line-height:1.4em;text-align:left;margin:0px;padding:2px 6px;word-wrap:break-word"><a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsImNvbXAiOjEsImNvbXAiOiJkb3duIiwiYW1wIjpmYWxzZX0=" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">ヨシカワ EAトCO イイトコ Saku（サク） 白髪ねぎカッター リークカッター 日本製 包丁 料理 キッチン ステンレス AS0064</a></p><div style="margin:10px;"><a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg" style="float:left;max-height:27px;width:auto;margin-top:0" ></a><a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F%3Fscid%3Daf_pc_bbtn&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"></a></div></div><br><p style="color:#000000;font-size:12px;line-height:1.4em;margin:5px;word-wrap:break-word"></p></td></tr></table>
+        <table border="0" cellpadding="0" cellspacing="0">
+          <tr>
+            <td>
+              <div style="border:1px solid #95A5A6;border-radius:.75rem;background-color:#FFFFFF;width:250px;margin:0px;padding:5px 0;text-align:center;overflow:hidden;">
 
-        </div>
+                <a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9"
+                   target="_blank"
+                   rel="nofollow sponsored noopener"
+                   style="word-wrap:break-word;">
+                  <img src="https://hbb.afl.rakuten.co.jp/hgb/5a903833.609d6217.5a903834.d3522ef3/?me_id=1412635&item_id=10000572&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fakashiastyle%2Fcabinet%2Fbiiino%2Fitem%2Fmain-image%2F20250526174642_1.jpg%3F_ex%3D240x240&s=240x240&t=picttext"
+                       border="0"
+                       style="margin:2px"
+                       alt=""
+                       title="">
+                </a>
+
+                <p style="font-size:12px;line-height:1.4em;text-align:left;margin:0px;padding:2px 6px;word-wrap:break-word">
+                  <a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9"
+                     target="_blank"
+                     rel="nofollow sponsored noopener"
+                     style="word-wrap:break-word;">ヨシカワ EAトCO イイトコ Saku（サク） 白髪ねぎカッター リークカッター 日本製 包丁 料理 キッチン ステンレス AS0064</a>
+                </p>
+
+                <div style="margin:10px;">
+                  <a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9"
+                     target="_blank"
+                     rel="nofollow sponsored noopener"
+                     style="word-wrap:break-word;">
+                    <img src="https://static.affiliate.rakuten.co.jp/makelink/rl.svg"
+                         style="float:left;max-height:27px;width:auto;margin-top:0">
+                  </a>
+
+                  <a href="https://hb.afl.rakuten.co.jp/ichiba/5a903833.609d6217.5a903834.d3522ef3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakashiastyle%2F3451-001351%2F%3Fscid%3Daf_pc_bbtn&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoiZG93biIsImNvbSI6MSwiY29tcCI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjAsInByb2QiOjAsImFtcCI6ZmFsc2V9"
+                     target="_blank"
+                     rel="nofollow sponsored noopener"
+                     style="word-wrap:break-word;"></a>
+                </div>
+
+              </div>
+              <br>
+              <p style="color:#000000;font-size:12px;line-height:1.4em;margin:5px;word-wrap:break-word"></p>
+            </td>
+          </tr>
+        </table>
+
       </div>
     </article>
 
     <!-- インテリア商品 -->
     <article class="product" data-category="インテリア">
-      <div class="product-image">💡</div>
       <div class="product-info">
         <span class="tag">INTERIOR</span>
         <h2>個性派インテリア雑貨</h2>
         <p>部屋の雰囲気を変えるデザイン性のある雑貨。</p>
-        <a class="product-link" href="#products">
-          商品準備中
-        </a>
+        <p>商品準備中</p>
       </div>
     </article>
 
     <!-- 便利グッズ -->
     <article class="product" data-category="便利グッズ">
-      <div class="product-image">🧹</div>
       <div class="product-info">
         <span class="tag">LIFESTYLE</span>
         <h2>暮らしの便利グッズ</h2>
         <p>日常のちょっとした不便を解消するアイテム。</p>
-        <a class="product-link" href="#products">
-          商品準備中
-        </a>
+        <p>商品準備中</p>
       </div>
     </article>
 
     <!-- アイデア雑貨 -->
     <article class="product" data-category="アイデア雑貨">
-      <div class="product-image">🎁</div>
       <div class="product-info">
         <span class="tag">UNIQUE</span>
         <h2>思わず驚くアイデア商品</h2>
         <p>プレゼントにもぴったりな面白い雑貨。</p>
-        <a class="product-link" href="#products">
-          商品準備中
-        </a>
+        <p>商品準備中</p>
       </div>
     </article>
 
