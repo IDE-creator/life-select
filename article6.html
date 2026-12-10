@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="楽天アフィリエイトの商品リンクをLIFE SELECTの商品一覧に登録していく制作記録です。">
+<meta name="theme-color" content="#263630">
+<title>楽天アフィリエイトの商品リンク登録｜LIFE SELECT</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  background: #faf9f6;
+  color: #292e2b;
+  line-height: 1.9;
+}
+header {
+  background: #263630;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+.logo {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 4px;
+}
+header p { color: #d6c9a9; font-size: 11px; }
+nav {
+  background: white;
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #e8e5dd;
+}
+nav a {
+  color: #39443e;
+  text-decoration: none;
+  font-size: 12px;
+  margin: 0 10px;
+}
+main {
+  max-width: 760px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+.category {
+  color: #8c7954;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+h1 {
+  color: #263630;
+  font-size: 25px;
+  line-height: 1.5;
+}
+.date { color: #888; font-size: 12px; }
+.lead {
+  background: #e9e8df;
+  padding: 22px;
+  border-radius: 8px;
+  margin: 25px 0;
+}
+h2 {
+  color: #263630;
+  font-size: 19px;
+  border-left: 4px solid #8c7954;
+  padding-left: 12px;
+  margin-top: 38px;
+}
+p { font-size: 14px; }
+.point {
+  background: white;
+  padding: 18px;
+  border: 1px solid #e8e5dd;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+.back {
+  display: inline-block;
+  background: #263630;
+  color: white;
+  text-decoration: none;
+  padding: 11px 22px;
+  border-radius: 5px;
+  font-size: 13px;
+  margin-top: 25px;
+}
+footer {
+  background: #263630;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 11px;
+}
+footer a { color: #e2d6b9; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LIFE SELECT</div>
+  <p>ゼロから始める副業サイト制作記録</p>
+</header>
+
+<nav>
+  <a href="index.html">HOME</a>
+  <a href="products.html">商品一覧</a>
+  <a href="blog.html">BLOG</a>
+</nav>
+
+<main>
+<div class="category">CHAPTER 06｜商品登録編</div>
+
+<h1>楽天アフィリエイトの商品リンク登録</h1>
+<p class="date">LIFE SELECT 制作記録</p>
+
+<div class="lead">
+  サイトの基本機能ができたら、次は実際に紹介する商品を登録します。
+  今回は楽天アフィリエイトで取得した商品リンクを使って、商品一覧を充実させていきます。
+</div>
+
+<h2>紹介する商品を選ぶ</h2>
+
+<p>
+LIFE SELECTでは、アイデアキッチン雑貨を中心に商品を選んでいます。
+毎日の料理や収納に役立つもの、ちょっと珍しい便利グッズなどを探していきます。
+</p>
+
+<p>
+商品を選ぶときには、商品名や特徴を確認し、サイトのコンセプトに合うかを考えます。
+</p>
+
+<h2>楽天アフィリエイトでリンクを取得</h2>
+
+<p>
+紹介したい商品が決まったら、楽天アフィリエイトで専用の商品リンクを取得します。
+商品によってリンクや画像の情報が異なるため、取得した内容を商品ごとに整理します。
+</p>
+
+<h2>元のリンクをそのまま使用</h2>
+
+<p>
+今回の制作で特に気をつけているのが、楽天アフィリエイトから取得したリンクを勝手に変更しないことです。
+</p>
+
+<p>
+商品ごとに取得したURLや画像の情報を確認し、元のコードをできるだけそのまま掲載する方針にしました。
+</p>
+
+<div class="point">
+  <strong>商品登録時に確認すること</strong>
+  <p>・商品名が正しいか</p>
+  <p>・商品説明が分かりやすいか</p>
+  <p>・商品画像が表示されるか</p>
+  <p>・楽天アフィリエイトのリンクが正しいか</p>
+  <p>・リンク先の商品と紹介内容が一致しているか</p>
+</div>
+
+<h2>商品名と説明文を先に表示</h2>
+
+<p>
+商品画像だけでは、商品の特徴が伝わりにくい場合があります。
+そこで、商品名と説明文を画像より上に配置する形にしました。
+</p>
+
+<p>
+訪問した人が商品について確認してから画像やリンクを見られるように、表示順にも気を配っています。
+</p>
+
+<h2>商品を一つずつ追加する</h2>
+
+<p>
+商品を登録するときは、取得したリンクを商品一覧のプログラムに追加していきます。
+一度に大量の商品を追加するのではなく、商品ごとに表示やリンクを確認しながら進めます。
+</p>
+
+<p>
+商品数の目標は50商品です。少しずつ商品を増やして、見応えのある一覧ページを目指します。
+</p>
+
+<h2>広告であることも分かりやすく</h2>
+
+<p>
+アフィリエイトリンクを掲載するサイトでは、広告・PRを含むことが訪問者に分かるように表示することも大切です。
+利用するサービスの規約や表示に関するルールを確認しながら運営していきます。
+</p>
+
+<h2>次は表示の改善へ</h2>
+
+<p>
+商品を登録していくと、商品名や説明文、画像の配置など、細かい調整が必要になることもあります。
+次回は、商品情報が見やすく表示されるように修正した過程を紹介します。
+</p>
+
+<div class="point">
+  <strong>次回予告</strong>
+  <p>第7話：商品名・画像・説明文の表示を改善</p>
+</div>
+
+<a class="back" href="blog.html">ブログ一覧に戻る</a>
+</main>
+
+<footer>
+  <p>© LIFE SELECT</p>
+  <p><a href="privacy.html">プライバシーポリシー</a></p>
+</footer>
+
+</body>
+</html>
