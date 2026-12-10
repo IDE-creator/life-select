@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LIFE SELECTに商品検索機能とカテゴリ絞り込み機能を追加した制作記録です。">
+<meta name="theme-color" content="#263630">
+<title>商品検索とカテゴリ絞り込み機能｜LIFE SELECT</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  background: #faf9f6;
+  color: #292e2b;
+  line-height: 1.9;
+}
+header {
+  background: #263630;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+.logo {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 4px;
+}
+header p { color: #d6c9a9; font-size: 11px; }
+nav {
+  background: white;
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #e8e5dd;
+}
+nav a {
+  color: #39443e;
+  text-decoration: none;
+  font-size: 12px;
+  margin: 0 10px;
+}
+main {
+  max-width: 760px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+.category {
+  color: #8c7954;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+h1 {
+  color: #263630;
+  font-size: 25px;
+  line-height: 1.5;
+}
+.date { color: #888; font-size: 12px; }
+.lead {
+  background: #e9e8df;
+  padding: 22px;
+  border-radius: 8px;
+  margin: 25px 0;
+}
+h2 {
+  color: #263630;
+  font-size: 19px;
+  border-left: 4px solid #8c7954;
+  padding-left: 12px;
+  margin-top: 38px;
+}
+p { font-size: 14px; }
+.point {
+  background: white;
+  padding: 18px;
+  border: 1px solid #e8e5dd;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+.back {
+  display: inline-block;
+  background: #263630;
+  color: white;
+  text-decoration: none;
+  padding: 11px 22px;
+  border-radius: 5px;
+  font-size: 13px;
+  margin-top: 25px;
+}
+footer {
+  background: #263630;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 11px;
+}
+footer a { color: #e2d6b9; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LIFE SELECT</div>
+  <p>ゼロから始める副業サイト制作記録</p>
+</header>
+
+<nav>
+  <a href="index.html">HOME</a>
+  <a href="products.html">商品一覧</a>
+  <a href="blog.html">BLOG</a>
+</nav>
+
+<main>
+<div class="category">CHAPTER 05｜便利機能編</div>
+
+<h1>商品検索とカテゴリ絞り込み機能</h1>
+<p class="date">LIFE SELECT 制作記録</p>
+
+<div class="lead">
+  商品一覧に商品を追加していくと、だんだん数が増えていきます。
+  そこで、目的の商品を見つけやすくするために、検索機能とカテゴリ絞り込み機能を用意しました。
+</div>
+
+<h2>商品が増えたときの課題</h2>
+
+<p>
+商品数が少ないうちは、一覧を上から見ていくだけでも商品を探せます。
+しかし、商品が増えると、目的の商品を見つけるまでに時間がかかるようになります。
+</p>
+
+<p>
+そこで、商品名などから探せる検索機能と、ジャンルごとに表示を切り替えるカテゴリ機能を追加することにしました。
+</p>
+
+<h2>検索機能を追加</h2>
+
+<p>
+検索欄にキーワードを入力すると、その言葉に関連する商品を探せる仕組みです。
+</p>
+
+<p>
+例えば「収納」と入力すれば、商品名や説明文にその言葉が含まれる商品を見つけやすくなります。
+</p>
+
+<h2>カテゴリで商品を絞り込む</h2>
+
+<p>
+商品をジャンルごとに整理して、カテゴリを選ぶと該当する商品だけを表示する仕組みも用意しました。
+</p>
+
+<div class="point">
+  <strong>カテゴリの例</strong>
+  <p>・キッチン</p>
+  <p>・インテリア</p>
+  <p>・便利グッズ</p>
+  <p>・アイデア雑貨</p>
+</div>
+
+<h2>JavaScriptを使って動かす</h2>
+
+<p>
+検索や絞り込みの動きにはJavaScriptを使います。
+HTMLでページの構造を作り、CSSで見た目を整え、JavaScriptで操作に応じた表示の切り替えを行います。
+</p>
+
+<p>
+最初はコードの意味が分からない部分もありましたが、必要なコードを少しずつ追加し、実際に動作を確認しながら進めました。
+</p>
+
+<h2>実際に動作を確認する</h2>
+
+<p>
+機能を追加した後は、検索欄に言葉を入力したり、カテゴリを切り替えたりして、表示が正しく変わるかを確認します。
+</p>
+
+<p>
+商品が表示されない場合や、検索結果が想定と違う場合には、商品データやプログラムを見直します。
+</p>
+
+<h2>商品が増えても探しやすいサイトへ</h2>
+
+<p>
+検索とカテゴリ絞り込みを用意することで、商品一覧をただ並べるだけでなく、目的の商品を探しやすいページに近づけることができました。
+</p>
+
+<div class="point">
+  <strong>今回追加した機能</strong>
+  <p>・キーワード検索</p>
+  <p>・カテゴリ別表示</p>
+  <p>・検索結果の確認</p>
+</div>
+
+<h2>次は商品リンクの登録</h2>
+
+<p>
+商品一覧の基本機能ができたら、次は紹介する商品を実際に登録していきます。
+楽天アフィリエイトの商品リンクを使い、商品ごとの紹介ページを整えていきます。
+</p>
+
+<div class="point">
+  <strong>次回予告</strong>
+  <p>第6話：楽天アフィリエイトの商品リンク登録</p>
+</div>
+
+<a class="back" href="blog.html">ブログ一覧に戻る</a>
+</main>
+
+<footer>
+  <p>© LIFE SELECT</p>
+  <p><a href="privacy.html">プライバシーポリシー</a></p>
+</footer>
+
+</body>
+</html>
